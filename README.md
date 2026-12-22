@@ -39,4 +39,4 @@ The CLI is intentionally non-privileged and plan-only. `validate-source` checks 
 - `src/bdfs_blend/`: plan-only CLI and validation.
 - `tests/`: offline unit tests.
 
-See [Architecture](docs/architecture.md), [Input adapters](docs/input-adapters.md), [Layering and conflict resolution](docs/layering-and-conflicts.md), [Cross-repository PR research](docs/research-audit.md), [Lifecycle](docs/lifecycle.md), and [Safety](docs/safety.md).
+See [Architecture](docs/architecture.md), [Input adapters](docs/input-adapters.md), [Layering and conflict resolution](docs/layering-and-conflicts.md), [Cross-repository PR research](docs/research-audit.md), [Integration boundaries](docs/integration-boundaries.md), [Lifecycle](docs/lifecycle.md), and [Safety](docs/safety.md).
