@@ -59,6 +59,8 @@ class AdapterContractTests(unittest.TestCase):
         self.assertTrue(any("identity.revision" in e for e in validate_source_input(self.source, self.registry)))
         self.source["identity"]["revision"] = "a" * 40
         self.source["identity"]["immutable"] = False
+        self.assertTrue(any("identity.immutable" in e for e in validate_source_input(self.source, self.registry)))
+        del self.source["identity"]["revision"]
         self.assertTrue(any("identity.revision" in e for e in validate_source_input(self.source, self.registry)))
 
     def test_undeclared_content_kind_is_blocked(self):
