@@ -25,10 +25,11 @@ Requires Python 3.10+.
 ```sh
 python -m bdfs_blend.cli validate config/blend.example.json
 python -m bdfs_blend.cli plan config/blend.example.json
+python -m bdfs_blend.cli resolve-layers config/layers.example.json
 python -m unittest discover -s tests -v
 ```
 
-The CLI is intentionally non-privileged and plan-only. It does not mount filesystems, modify host paths, build images, invoke package managers, sign artifacts, publish OTA payloads, or install updates.
+The CLI is intentionally non-privileged and plan-only. `validate-source` checks a provider-neutral source envelope against the adapter catalogue; the current research catalogue deliberately blocks adapters that are only contract-level, planned or unverified. `resolve-layers` emits a deterministic conflict report and never writes a tree. It does not mount filesystems, modify host paths, build images, invoke package managers, sign artifacts, publish OTA payloads, or install updates.
 
 ## Layout
 
