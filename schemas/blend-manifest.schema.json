@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Interested-Deving-1896/Blended-BDFS-Namespace-Builder-Engine/blob/main/schemas/blend-manifest.schema.json",
+  "title": "BDFS Blend Manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "blend_id", "foundation", "target", "capabilities", "sources"],
+  "properties": {
+    "schema_version": {"type": "string", "const": "1.0"},
+    "blend_id": {"type": "string", "minLength": 1, "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]*$"},
+    "foundation": {
+      "type": "object",
+      "required": ["repository"],
+      "properties": {
+        "repository": {"type": "string", "const": "Interested-Deving-1896/Linux-Distro-Build-Engine"},
+        "revision": {"type": "string", "description": "Pinned commit SHA required for executable builds; omitted only in architecture examples."}
+      },
+      "additionalProperties": false
+    },
+    "target": {
+      "type": "object",
+      "required": ["bdfs_repository", "architecture", "distribution", "release"],
+      "properties": {
+        "bdfs_repository": {"type": "string", "const": "Interested-Deving-1896/btrfs-dwarfs-framework"},
+        "architecture": {"type": "string", "enum": ["amd64", "i386", "arm64", "riscv64"]},
+        "distribution": {"type": "string", "minLength": 1},
+        "release": {"type": "string", "minLength": 1}
+      },
+      "additionalProperties": false
+    },
+    "capabilities": {
+      "type": "array",
+      "uniqueItems": true,
+      "minItems": 1,
+      "items": {"type": "string", "enum": ["BDFS-Blend-Stage3", "BDFS-Blend-Prefix", "BDFS-Blend-Recovery", "BDFS-Blend-OTA"]}
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["name", "kind", "revision"],
+        "properties": {
+          "name": {"type": "string", "minLength": 1},
+          "kind": {"type": "string", "enum": ["distro-stage", "package-set", "overlay", "filesystem-artifact"]},
+          "revision": {"type": "string", "minLength": 1},
+          "digest": {"type": "string", "pattern": "^(sha256:)?[a-fA-F0-9]{64}$"}
+        },
+        "additionalProperties": false
+      }
+    },
+    "execution": {
+      "type": "object",
+      "properties": {
+        "mode": {"type": "string", "enum": ["plan-only", "isolated-build"]},
+        "network": {"type": "string", "enum": ["disabled", "allowlisted"]},
+        "privileged": {"type": "boolean", "const": false}
+      },
+      "additionalProperties": false
+    }
+  }
+}

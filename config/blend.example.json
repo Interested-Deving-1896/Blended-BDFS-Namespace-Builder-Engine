@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "blend_id": "debian-bookworm-amd64-example",
+  "foundation": {
+    "repository": "Interested-Deving-1896/Linux-Distro-Build-Engine"
+  },
+  "target": {
+    "bdfs_repository": "Interested-Deving-1896/btrfs-dwarfs-framework",
+    "architecture": "amd64",
+    "distribution": "Debian",
+    "release": "bookworm"
+  },
+  "capabilities": [
+    "BDFS-Blend-Stage3",
+    "BDFS-Blend-Prefix",
+    "BDFS-Blend-Recovery",
+    "BDFS-Blend-OTA"
+  ],
+  "sources": [
+    {
+      "name": "debian-bookworm-base",
+      "kind": "distro-stage",
+      "revision": "debian:bookworm"
+    },
+    {
+      "name": "bdfs-base-profile",
+      "kind": "package-set",
+      "revision": "profiles/bdfs-base-v1"
+    }
+  ],
+  "execution": {
+    "mode": "plan-only",
+    "network": "disabled",
+    "privileged": false
+  }
+}

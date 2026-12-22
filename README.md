@@ -1,3 +1,41 @@
 # Blended-BDFS-Namespace-Builder-Engine
-Blended-BDFS-Namespace-Builder-Engine -- BDFS-Blend-Stage3 &amp; BDFS-Blend-Prefix &amp; BDFS-Blend-Recovery &amp; BDFS-Blend-OTA
 
+A BDFS engine for composing, validating, recovering, and updating a blended BDFS namespace across distro and filesystem inputs.
+
+**Foundation:** [Linux-Distro-Build-Engine](https://github.com/Interested-Deving-1896/Linux-Distro-Build-Engine)  
+**BDFS integration target:** [btrfs-dwarfs-framework](https://github.com/Interested-Deving-1896/btrfs-dwarfs-framework)
+
+## Capability lanes
+
+| Capability | Responsibility | Initial safety boundary |
+|---|---|---|
+| **BDFS-Blend-Stage3** | Resolve source distro stages, profiles, packages, overlays, architecture and build provenance into a reproducible blended Stage3 plan. | Plan and validate only; no privileged build execution yet. |
+| **BDFS-Blend-Prefix** | Assemble a relocatable, namespace-aware prefix from validated Stage3 inputs; define mount, ownership, path and environment contracts. | Describe and validate prefix layout; no host writes or mounts. |
+| **BDFS-Blend-Recovery** | Inspect manifests, snapshots and provenance; produce recovery/rollback plans for a known-good blend. | Read-only inspection and plan output; no destructive rollback. |
+| **BDFS-Blend-OTA** | Build signed, versioned update bundles with compatibility checks, staged rollout metadata and rollback linkage. | Bundle metadata planning only; no signing-key access, publication or installation. |
+
+## Current status
+
+This repository begins as an architecture and contract scaffold. The upstream distro-build repository is currently a minimal README-only foundation, so this project does not claim to inherit a working distro build pipeline. Integration adapters are deliberately explicit and will be added as their upstream contracts become available.
+
+## Quick start
+
+Requires Python 3.10+.
+
+```sh
+python -m bdfs_blend.cli validate config/blend.example.json
+python -m bdfs_blend.cli plan config/blend.example.json
+python -m unittest discover -s tests -v
+```
+
+The CLI is intentionally non-privileged and plan-only. It does not mount filesystems, modify host paths, build images, invoke package managers, sign artifacts, publish OTA payloads, or install updates.
+
+## Layout
+
+- `config/`: example blend inputs and policy.
+- `docs/`: architecture, lifecycle and safety contracts.
+- `schemas/`: machine-readable manifest contract.
+- `src/bdfs_blend/`: plan-only CLI and validation.
+- `tests/`: offline unit tests.
+
+See [Architecture](docs/architecture.md), [Lifecycle](docs/lifecycle.md), and [Safety](docs/safety.md).
