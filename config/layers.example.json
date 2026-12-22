@@ -1,0 +1,18 @@
+{
+  "entries": [
+    {
+      "path": "etc/os-release",
+      "source_id": "base-system",
+      "object_type": "file",
+      "digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "precedence": 10
+    },
+    {
+      "path": "usr/share/blend/identity.json",
+      "source_id": "desktop-overlay",
+      "object_type": "file",
+      "digest": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "precedence": 20
+    }
+  ]
+}

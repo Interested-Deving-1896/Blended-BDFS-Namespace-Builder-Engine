@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "catalogue_state": "research-inventory-not-activation",
+  "policy": {
+    "unknown_adapters_block": true,
+    "non_implemented_adapters_block_execution": true,
+    "adapter_claims_require_evidence": true,
+    "adapter_payload_is_opaque_to_common_core": true,
+    "no_implicit_fallback": true
+  },
+  "adapters": [
+    {"adapter_id":"bdfs.linux-distribution","adapter_version":"0","domain":"os-family","input_kinds":["distribution-profile","rootfs-stage","package-snapshot"],"capabilities":["stage3-plan","profile-resolution"],"support_state":"contract-only","evidence":["BDFS PR #288: docs/os-build-api.md","BDFS PR #112: distro conversion plan"],"execution":{"network":"none","host_mutation":false,"privileged":false}},
+    {"adapter_id":"bdfs.android-aosp","adapter_version":"0","domain":"os-family","input_kinds":["aosp-manifest","gki-source-lock","android-target-profile"],"capabilities":["source-resolution","target-planning"],"support_state":"contract-only","evidence":["BDFS PR #288 Android/Gkilinux mapping"],"execution":{"network":"none","host_mutation":false,"privileged":false}},
+    {"adapter_id":"bdfs.gentoo","adapter_version":"0","domain":"os-family","input_kinds":["gentoo-profile","portage-snapshot","stage-artifact"],"capabilities":["stage3-plan","prefix-plan"],"support_state":"planned","evidence":["BDFS PR #288 family mapping"],"execution":{"network":"none","host_mutation":false,"privileged":false}},
+    {"adapter_id":"bdfs.chromiumos","adapter_version":"0","domain":"os-family","input_kinds":["chromiumos-manifest","board-profile","stage-artifact"],"capabilities":["stage3-plan"],"support_state":"planned","evidence":["BDFS PR #288 ChromiumOS mapping"],"execution":{"network":"none","host_mutation":false,"privileged":false}},
+    {"adapter_id":"bdfs.lkm-package-managers","adapter_version":"0","domain":"package-metadata","input_kinds":["package-manager-metadata"],"capabilities":["apt","apk","dnf","nix","pacman","portage","xbps","zypper"],"support_state":"unverified","evidence":["BDFS repository source map: lkm package-manager provider inventory"],"execution":{"network":"none","host_mutation":false,"privileged":false}},
+    {"adapter_id":"kport.debian-family","adapter_version":"0","domain":"package-source","input_kinds":["debian-family-profile","apt-repository-metadata"],"capabilities":["debian","devuan","ubuntu","kde-neon-overlay"],"support_state":"contract-only","evidence":["KPort PR #54 and #55"],"execution":{"network":"none","host_mutation":false,"privileged":false}},
+    {"adapter_id":"kport.pacstall","adapter_version":"0","domain":"package-source","input_kinds":["pacstall-package-metadata"],"capabilities":["pacstall-source"],"support_state":"unverified","evidence":["KPort PR #54 separates Pacstall from APT"],"execution":{"network":"none","host_mutation":false,"privileged":false}},
+    {"adapter_id":"kport.alpine-apkindex","adapter_version":"0","domain":"package-source","input_kinds":["apkindex-text"],"capabilities":["alpine-package-metadata"],"support_state":"contract-only","evidence":["KPort PR #68: read-only APKINDEX parser; signature/trust verification not included"],"execution":{"network":"none","host_mutation":false,"privileged":false}},
+    {"adapter_id":"kport.arch-vaur","adapter_version":"0","domain":"package-source","input_kinds":["vaur-snapshot"],"capabilities":["arch-source-evidence"],"support_state":"contract-only","evidence":["KPort PR #109: offline snapshot evidence adapter"],"execution":{"network":"none","host_mutation":false,"privileged":false}},
+    {"adapter_id":"kport.bdfs-namespace-bridge","adapter_version":"0","domain":"namespace-exchange","input_kinds":["bdfs-namespace-envelope"],"capabilities":["quarantined-ingest","eligible-artifact-consumption"],"support_state":"contract-only","evidence":["KPort PR #101: fail-closed metadata bridge"],"execution":{"network":"none","host_mutation":false,"privileged":false}},
+    {"adapter_id":"kport.bdfs-userspace-profile","adapter_version":"0","domain":"target-profile","input_kinds":["bdfs-userspace-target-profile","bdfs-artifact-manifest"],"capabilities":["profile-validation","artifact-contract-validation"],"support_state":"contract-only","evidence":["KPort PR #104: exact-revision BDFS schema consumer"],"execution":{"network":"none","host_mutation":false,"privileged":false}}
+  ]
+}
