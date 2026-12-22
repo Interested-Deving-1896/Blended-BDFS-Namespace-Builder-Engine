@@ -10,7 +10,7 @@ The BDFS OS-build API in BDFS PR #288 is still a proposed contract, not a runnab
 
 FSA owns source admission, immutable Git/source identity, workflow scheduling, evidence correlation and authorization. This engine does not call GitHub/GitLab, dispatch workflows, create provider branches or make publication decisions.
 
-A future FSA adapter should consume the builder's deterministic plan and output manifests through a versioned, read-only interface. It must bind the request to immutable source revisions, exact adapter versions, target tuple, plan digest and the applicable FSA #1011 authorization decision. FSA #1458's BDFS routing and #1220's read-only repository classification are research inputs; neither is a general build executor. Engine registration/binding dependencies must be resolved before claiming FSA-native orchestration.
+A future FSA adapter should consume the builder's deterministic plan and output manifests through a versioned, read-only interface. It must bind the request to immutable source revisions, exact adapter versions, target tuple, plan digest and the applicable FSA #1011 authorization decision. FSA #1458's BDFS routing and #1220's read-only repository classification are research inputs; neither is a general build executor. The current FSA registry/binding proposals (#1250 and #1570) remain draft and stacked on the still-unresolved canonical #1168/#1175 ownership contracts. Engine registration/binding dependencies must be accepted and implemented before claiming FSA-native orchestration. This repository was scaffolded through direct GitHub repository operations; no FSA build workflow was run or represented as having run.
 
 ## KPort — package-source and consumer authority
 
