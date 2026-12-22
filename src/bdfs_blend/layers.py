@@ -44,7 +44,7 @@ def resolve_layer_conflicts(
                 raise LayerError(f"{field} must be a non-empty string")
         if entry["object_type"] == "symlink":
             target = entry.get("symlink_target")
-            if not isinstance(target, str) or not target or "\\\\" in target:
+            if not isinstance(target, str) or not target or chr(92) in target:
                 raise LayerError("symlink entries require a non-empty POSIX symlink_target")
             if not target.startswith("/"):
                 resolved_target = posixpath.normpath(posixpath.join(posixpath.dirname(path), target))
