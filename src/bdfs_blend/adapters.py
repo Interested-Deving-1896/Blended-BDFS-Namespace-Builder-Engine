@@ -12,6 +12,7 @@ SUPPORT_STATES = {"implemented", "contract-only", "planned", "unverified", "unav
 TRUST_STATES = {"verified", "unverified", "quarantined", "revoked"}
 DIGEST_RE = re.compile(r"^sha256:[0-9a-fA-F]{64}$")
 ID_RE = re.compile(r"^[a-z0-9][a-z0-9._-]{1,127}$")
+MUTABLE_REVISIONS = {"main", "master", "latest", "head", "stable", "testing", "rolling", "develop", "development"}
 
 
 class AdapterError(ValueError):
@@ -86,7 +87,7 @@ def validate_source_input(source: object, registry: dict[str, dict[str, Any]]) -
         errors.extend(validate_adapter_descriptor(descriptor))
         if descriptor.get("support_state") != "implemented":
             errors.append("adapter is not implemented; planning/execution claim is blocked")
-        if adapter.get("version") != descriptor.get("adapter_version"):
+        if isinstance(adapter, dict) and adapter.get("version") != descriptor.get("adapter_version"):
             errors.append("adapter version does not match registered descriptor")
         content = source.get("content")
         if isinstance(content, dict) and content.get("kind") not in descriptor.get("input_kinds", []):
@@ -98,6 +99,11 @@ def validate_source_input(source: object, registry: dict[str, dict[str, Any]]) -
         for field in ("provider", "locator", "revision"):
             if not isinstance(identity.get(field), str) or not identity[field].strip():
                 errors.append(f"identity.{field} must be non-empty")
+        revision = identity.get("revision")
+        if isinstance(revision, str) and revision.strip().lower() in MUTABLE_REVISIONS:
+            errors.append("identity.revision must not be a mutable branch, channel, or floating alias")
+        if identity.get("immutable") is not True:
+            errors.append("identity.immutable must be true and backed by provider evidence")
         digest = identity.get("digest")
         if digest is not None and (not isinstance(digest, str) or not DIGEST_RE.fullmatch(digest)):
             errors.append("identity.digest must be sha256:<64 hex characters>")
