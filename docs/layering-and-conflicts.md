@@ -47,6 +47,10 @@ Structural and semantic collisions cannot be overridden by path precedence. They
 - Package databases remain separate metadata domains unless an explicit adapter contract proves a safe unified representation.
 - The common planner does not install, unpack, mount, chroot, execute hooks or write a target root.
 
+## Current implementation boundary
+
+The offline planner currently enforces relative-path safety, relative symlink containment, identical-content coalescing, content/type collision blocking, explicit higher-precedence path overrides, and file/parent structural collision blocking. Metadata/ownership/ACL/xattr reconciliation and cross-layer ABI/libc/init/package-database compatibility checks remain required adapter-level qualification work; they are not claimed as implemented by the current path planner. Until those checks exist, inputs with unresolved metadata or semantic compatibility must remain blocked by their adapter/qualification state.
+
 ## Recovery and OTA consequences
 
 Recovery records the exact ordered layer set and every explicit resolution so rollback can reconstruct the prior namespace deterministically. OTA compatibility compares source, target, layer-set and resolution digests; any changed collision decision requires a new plan and qualification. Update bundles cannot silently rebase onto a different layer graph.
