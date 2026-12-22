@@ -47,3 +47,12 @@ BDFS-Blend-Prefix ---> namespace/prefix layout
 ```
 
 All stages exchange versioned JSON manifests and content-addressed artifact references. A stage may consume only outputs that passed schema, digest, provenance, and policy validation.
+
+
+## Provider-neutral input and layering contracts
+
+All source systems enter through the versioned input envelope and adapter descriptor in `schemas/source-input.schema.json` and `schemas/adapter-descriptor.schema.json`. The common core retains provider identity, immutable revision, content digest, target tuple, trust evidence and explicit layer metadata. Provider-specific fields remain opaque in `adapter_payload`; no distro or package manager is privileged by the core.
+
+The current registry is a research inventory, not a support declaration. Adapter capability and maturity are separate fields. Unknown, contract-only, planned, unverified, or unavailable adapters are blocked from executable claims. See [input adapter architecture](input-adapters.md) and the [research audit](research-audit.md).
+
+Layer order is explicit and deterministic. Identical content can be coalesced while retaining provenance; different content, object-type, metadata, structural, or semantic conflicts block by default. A path-specific higher-precedence override requires an explicit resolution record and cannot override structural or semantic incompatibility. See [layering and conflict resolution](layering-and-conflicts.md).
