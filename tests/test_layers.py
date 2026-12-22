@@ -47,6 +47,17 @@ class LayerResolutionTests(unittest.TestCase):
             with self.subTest(path=path), self.assertRaises(LayerError):
                 resolve_layer_conflicts([dict(self.base, path=path)])
 
+    def test_relative_symlink_escape_is_rejected(self):
+        link = dict(self.base, path="usr/lib/link", object_type="symlink", symlink_target="../../../../etc/shadow")
+        with self.assertRaises(LayerError):
+            resolve_layer_conflicts([link])
+
+    def test_namespace_rooted_symlink_is_preserved(self):
+        link = dict(self.base, path="usr/lib/libc.so", object_type="symlink", symlink_target="/usr/lib/libc.so.6")
+        result = resolve_layer_conflicts([link])
+        self.assertTrue(result["ready"])
+        self.assertEqual(result["selected"][0]["symlink_target"], "/usr/lib/libc.so.6")
+
     def test_plan_never_writes(self):
         result = resolve_layer_conflicts([self.base])
         self.assertFalse(result["side_effects"])
