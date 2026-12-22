@@ -16,7 +16,7 @@ A BDFS engine for composing, validating, recovering, and updating a blended BDFS
 
 ## Current status
 
-This repository begins as an architecture and contract scaffold. The upstream distro-build repository is currently a minimal README-only foundation, so this project does not claim to inherit a working distro build pipeline. Integration adapters are deliberately explicit and will be added as their upstream contracts become available.
+This repository is an architecture, contract and offline-planning implementation. The upstream distro-build repository is currently a minimal README-only foundation, so this project does not claim to inherit a working distro build pipeline. All BDFS input adapters are admitted through a versioned, provider-neutral registry; provider-specific payloads remain opaque, and contract-only/planned/unverified adapters are not promoted to executable support. The research catalogue records the BDFS/FSA/KPort adapter candidates found so far.
 
 ## Quick start
 
@@ -38,4 +38,4 @@ The CLI is intentionally non-privileged and plan-only. It does not mount filesys
 - `src/bdfs_blend/`: plan-only CLI and validation.
 - `tests/`: offline unit tests.
 
-See [Architecture](docs/architecture.md), [Lifecycle](docs/lifecycle.md), and [Safety](docs/safety.md).
+See [Architecture](docs/architecture.md), [Input adapters](docs/input-adapters.md), [Layering and conflict resolution](docs/layering-and-conflicts.md), [Cross-repository PR research](docs/research-audit.md), [Lifecycle](docs/lifecycle.md), and [Safety](docs/safety.md).
