@@ -1,6 +1,7 @@
 """Deterministic, fail-closed namespace layer ordering and conflict detection."""
 from __future__ import annotations
 
+import posixpath
 import re
 from collections import defaultdict
 from pathlib import PurePosixPath
@@ -41,6 +42,14 @@ def resolve_layer_conflicts(
         for field in ("source_id", "object_type", "digest"):
             if not isinstance(entry.get(field), str) or not entry[field]:
                 raise LayerError(f"{field} must be a non-empty string")
+        if entry["object_type"] == "symlink":
+            target = entry.get("symlink_target")
+            if not isinstance(target, str) or not target or "\\\\" in target:
+                raise LayerError("symlink entries require a non-empty POSIX symlink_target")
+            if not target.startswith("/"):
+                resolved_target = posixpath.normpath(posixpath.join(posixpath.dirname(path), target))
+                if resolved_target == ".." or resolved_target.startswith("../"):
+                    raise LayerError(f"symlink target escapes namespace root: {path!r}")
         precedence = entry.get("precedence", 0)
         if not isinstance(precedence, int) or isinstance(precedence, bool):
             raise LayerError("precedence must be an integer")
@@ -62,6 +71,7 @@ def resolve_layer_conflicts(
                 "contributors": sorted({item["source_id"] for item in candidates}),
                 "precedence": max(item["precedence"] for item in candidates),
                 "resolution": "identical-content-coalesced",
+                "symlink_target": candidates[0].get("symlink_target"),
             })
             continue
         winner_id = resolutions.get(path)
@@ -84,6 +94,7 @@ def resolve_layer_conflicts(
             "contributors": [winner_id],
             "precedence": winner["precedence"],
             "resolution": "explicit-higher-precedence-override",
+            "symlink_target": winner.get("symlink_target"),
         })
 
     by_path = {item["path"]: item for item in normalized}
