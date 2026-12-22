@@ -18,7 +18,7 @@ SOURCE = {
     "schema_version": "1.0",
     "source_id": "fixture-a",
     "adapter": {"id": "test.synthetic", "version": "1"},
-    "identity": {"provider": "fixture", "locator": "fixture://rootfs/a", "revision": "a" * 40, "digest": "sha256:" + "a" * 64},
+    "identity": {"provider": "fixture", "locator": "fixture://rootfs/a", "revision": "a" * 40, "immutable": True, "digest": "sha256:" + "a" * 64},
     "content": {"kind": "rootfs-tree", "format": "tree-manifest-v1"},
     "target": {"family": "linux", "distribution": "example-os", "release": "1", "architecture": "x86_64"},
     "layer": {"role": "base", "precedence": 10, "merge_policy": "fail-on-conflict"},
@@ -57,7 +57,8 @@ class AdapterContractTests(unittest.TestCase):
     def test_mutable_or_missing_revision_is_blocked(self):
         self.source["identity"]["revision"] = "main"
         self.assertTrue(any("identity.revision" in e for e in validate_source_input(self.source, self.registry)))
-        del self.source["identity"]["revision"]
+        self.source["identity"]["revision"] = "a" * 40
+        self.source["identity"]["immutable"] = False
         self.assertTrue(any("identity.revision" in e for e in validate_source_input(self.source, self.registry)))
 
     def test_undeclared_content_kind_is_blocked(self):
